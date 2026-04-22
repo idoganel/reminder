@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:id="@+id/new_event_view"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout
+        android:orientation="vertical"
+        android:paddingLeft="10dp"
+        android:paddingRight="10dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <RadioGroup
+            android:orientation="vertical"
+            android:id="@+id/set_interval_radiogroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">\9// DAILY\10
+            <RadioButton
+                android:textSize="20dp"
+                android:id="@+id/set_interval_option_daily"
+                android:checked="false"
+                android:text="Daily"/>\9// WEEKLY\10
+            <RadioButton
+                android:textSize="20dp"
+                android:id="@+id/set_interval_option_weekly"
+                android:checked="false"
+                android:text="Weekly"/>\9// MONTHLY\10
+            <RadioButton
+                android:textSize="20dp"
+                android:id="@+id/set_interval_option_monthly"
+                android:checked="false"
+                android:text="Monthly"/>\9// CUSTOM\10
+            <RadioButton
+                android:textSize="20dp"
+                android:id="@+id/set_interval_option_custom"
+                android:checked="false"
+                android:text="Custom"/>
+        </RadioGroup>
+    </LinearLayout>
+</ScrollView>

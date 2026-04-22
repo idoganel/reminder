@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout
+        android:orientation="vertical"
+        android:id="@+id/help_layout"
+        android:background="#0000"
+        android:paddingLeft="10dp"
+        android:paddingTop="10dp"
+        android:paddingRight="10dp"
+        android:paddingBottom="10dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Press &apos;New Reminder&apos; to add a one-time reminder, or long-press to add a periodic reminder. \10\10To edit or delete a pending reminder, click on it in the &apos;pending reminders&apos; view. \10When a notification is received, you acknowledge it by selecting the &apos;RemindMe&apos;-notification that appears in the status bar. If a repeat interval has been set in settings, notifications for the reminder will continue to be sent (according to the repeat interval) until it is acknowledged. \10\10To customize notifications, select Menu -&gt; Settings. \10\10For further assistance, please send an email to contact@shipit.se."/>
+    </LinearLayout>
+</ScrollView>

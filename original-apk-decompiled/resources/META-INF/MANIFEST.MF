@@ -1,0 +1,102 @@
+Manifest-Version: 1.0
+Created-By: 1.0 (Android)
+
+Name: res/layout/custom_interval_view.xml
+SHA1-Digest: bNEkEe1D10PEJxbmfgJKFk/+gUs=
+
+Name: res/drawable/advertisment_32.png
+SHA1-Digest: akGcJtBPurbVNhYLRt+Em4BLLLo=
+
+Name: res/drawable/flash_on_click_dialog.xml
+SHA1-Digest: QYnoEbnm4KdIP7LYkqD7gx/Ucck=
+
+Name: AndroidManifest.xml
+SHA1-Digest: t6BSo0rKRfTNPWDBVnBEZ2egJ3M=
+
+Name: res/layout/about.xml
+SHA1-Digest: qrQ/LsSrEX4uRVgo6ae1QxOETo0=
+
+Name: res/layout/new_periodic_reminder.xml
+SHA1-Digest: ysmyFzllMRR+J7Q/BNAKdQA9X8I=
+
+Name: res/layout/timer_view.xml
+SHA1-Digest: opTsCoTyFpgnGgp7NJ3B4csZ924=
+
+Name: res/drawable/green.9.png
+SHA1-Digest: Cv/j8R25r/EHbexdcqQOvjioedA=
+
+Name: res/layout/new_single_reminder.xml
+SHA1-Digest: JqJlGfiv+QOKEj78sFdQn/LCyBg=
+
+Name: classes.dex
+SHA1-Digest: gIYjbWUpRhhRnSQBJGaTxh+MiZE=
+
+Name: res/drawable/advertisment_16.png
+SHA1-Digest: Lo5E+Qpz1dkPD6blQsEQ8jUdAko=
+
+Name: res/drawable/about_32.png
+SHA1-Digest: jp81kK2AuTJYiZREY58Zl7HqaE8=
+
+Name: res/layout/set_interval_view.xml
+SHA1-Digest: riwNH21VSii/risy0ojyMW+y+WM=
+
+Name: res/drawable/new_alert_48.png
+SHA1-Digest: kwONlAovB4QlBHXHnE5Tsn3+82I=
+
+Name: res/drawable/time2_48.png
+SHA1-Digest: NIukJdU2niZ5L5OPB7MvQXTA/zE=
+
+Name: res/xml/preferences.xml
+SHA1-Digest: fpl6yMVEsRziE46h9m7MSWooCqI=
+
+Name: res/drawable/grey.9.png
+SHA1-Digest: YHpmpDmEllxSNKbqrLM50bzl6fM=
+
+Name: res/drawable/flash_on_click.xml
+SHA1-Digest: K6Whq6oyEGs2mbGpmbryy5fC1SQ=
+
+Name: res/layout/active_alert_view.xml
+SHA1-Digest: NaOgLyzwVpE89C5UDVqFtNkUOD4=
+
+Name: res/drawable/advertisment_48.png
+SHA1-Digest: VlhDPkGv3mf/hHDfZNs86YX8/Zo=
+
+Name: res/layout/settings.xml
+SHA1-Digest: WCFlBxpbRnmc/QXIM6BrZCUyNgs=
+
+Name: res/drawable/settings_32.png
+SHA1-Digest: y5SSvfdxUlu3RPBudddqEjvw+FM=
+
+Name: res/layout/help.xml
+SHA1-Digest: u/jm4W36f7kaqc8xZ0P4EMrUW+M=
+
+Name: resources.arsc
+SHA1-Digest: B4d6XcM9s/deM35OxhqM1YRuZ5s=
+
+Name: res/layout/space.xml
+SHA1-Digest: 4PyTYb2pCfHVvp8hMCX9nn5X54I=
+
+Name: res/drawable/warning_32.png
+SHA1-Digest: RAXrpo5HSyoyDnEsPMsPI4QGPWo=
+
+Name: res/drawable/timer2_32.png
+SHA1-Digest: mkq43YUGxX/NvJPAiJrnBTHJjKA=
+
+Name: res/drawable/help_32.png
+SHA1-Digest: bChu9NT/ZPaPLVasCZvAII1TfHE=
+
+Name: res/drawable/settings_divider.xml
+SHA1-Digest: B7U5tcehI+4m5e7I2FNS8Qo3omU=
+
+Name: res/drawable/date2_48.png
+SHA1-Digest: vYlEiIK9ILmyVZqBOQ0EYAp03P4=
+
+Name: res/layout/main.xml
+SHA1-Digest: OvCk2gN+CxldLZsUi2Wp0+/0T2Q=
+
+Name: res/drawable/timer2_48.png
+SHA1-Digest: ocV98FYF/ifjPCS/28+YeiUACQ0=
+
+Name: res/drawable/advertisment_periodic_32.png
+SHA1-Digest: HZC9tRkZnp+i5+eOlxL8+NQeQRI=
+

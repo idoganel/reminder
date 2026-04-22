@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <CheckBoxPreference
+        android:title="@string/preferences_clock_title"
+        android:key="@string/preferences_clock_format"
+        android:summary="@string/preferences_clock_summary"/>
+    <CheckBoxPreference
+        android:title="@string/preferences_vibration_title"
+        android:key="@string/preferences_vibration"
+        android:summary="@string/preferences_vibration_summary"
+        android:defaultValue="true"/>
+    <RingtonePreference
+        android:title="@string/preferences_choose_sound"
+        android:key="@string/preferences_notification_sound"
+        android:summary="@string/preferences_sound_summary"
+        android:defaultValue="default"
+        android:ringtoneType="notification"
+        android:showDefault="true"
+        android:showSilent="true"/>
+    <ListPreference
+        android:entries="@array/repeat_entries"
+        android:title="@string/preferences_repeat_title"
+        android:key="@string/preferences_repeat"
+        android:summary="@string/preferences_repeat_summary"
+        android:defaultValue="0"
+        android:entryValues="@array/repeat_values"/>
+</PreferenceScreen>
