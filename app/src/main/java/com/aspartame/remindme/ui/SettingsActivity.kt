@@ -4,11 +4,15 @@ import android.content.Intent
 import android.media.RingtoneManager
 import android.net.Uri
 import android.os.Bundle
+import android.os.Build
+import android.os.PowerManager
 import android.provider.Settings
 import android.widget.ArrayAdapter
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import com.aspartame.remindme.AppSettings
+import com.aspartame.remindme.AlertSoundPlayer
 import com.aspartame.remindme.R
 import com.aspartame.remindme.databinding.ActivitySettingsBinding
 
@@ -44,7 +48,10 @@ class SettingsActivity : AppCompatActivity() {
         binding = ActivitySettingsBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        binding.backButton.setOnClickListener { finish() }
+        binding.backButton.setOnClickListener {
+            persistCurrentSelections()
+            finish()
+        }
 
         binding.repeatSpinner.adapter = ArrayAdapter.createFromResource(
             this,
@@ -58,13 +65,26 @@ class SettingsActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        aggressiveAlertRequested = binding.aggressiveAlertToggle.isChecked
         updateAggressiveAlertStatus()
+        updateBatteryOptimizationStatus()
+    }
+
+    override fun onDestroy() {
+        AlertSoundPlayer.stop()
+        super.onDestroy()
+    }
+
+    override fun onPause() {
+        persistCurrentSelections()
+        super.onPause()
     }
 
     private fun bindValues() {
         binding.clockFormatToggle.isChecked = AppSettings.use24HourClock(this)
         binding.vibrateToggle.isChecked = AppSettings.vibrateEnabled(this)
         binding.aggressiveAlertToggle.isChecked = AppSettings.aggressiveAlertEnabled(this)
+        aggressiveAlertRequested = binding.aggressiveAlertToggle.isChecked
         selectedSoundUri = AppSettings.notificationSoundUri(this)
         updateSoundSummary()
         updateAggressiveAlertStatus()
@@ -112,14 +132,55 @@ class SettingsActivity : AppCompatActivity() {
             customAudioPickerLauncher.launch(arrayOf("audio/*"))
         }
 
+        binding.previewSoundButton.setOnClickListener {
+            AlertSoundPlayer.playPreview(this, selectedSoundUri)
+        }
+
+        binding.testAlertButton.setOnClickListener {
+            persistCurrentSelections()
+            launchTestAlert()
+        }
+
+        binding.batterySettingsButton.setOnClickListener {
+            openBatteryOptimizationSettings()
+        }
+
         binding.saveButton.setOnClickListener {
-            val values = resources.getStringArray(R.array.repeat_values)
-            val selectedMinutes = values[binding.repeatSpinner.selectedItemPosition].toIntOrNull() ?: 0
-            AppSettings.setAcknowledgementRepeatMinutes(this, selectedMinutes)
-            AppSettings.setNotificationSoundUri(this, selectedSoundUri)
-            AppSettings.setAggressiveAlertEnabled(this, aggressiveAlertRequested && Settings.canDrawOverlays(this))
+            persistCurrentSelections()
             finish()
         }
+    }
+
+    private fun persistCurrentSelections() {
+        if (!::binding.isInitialized) return
+        val values = resources.getStringArray(R.array.repeat_values)
+        val selectedMinutes = values[binding.repeatSpinner.selectedItemPosition].toIntOrNull() ?: 0
+        AppSettings.setAcknowledgementRepeatMinutes(this, selectedMinutes)
+        AppSettings.setNotificationSoundUri(this, selectedSoundUri)
+        AppSettings.setAggressiveAlertEnabled(this, aggressiveAlertRequested && Settings.canDrawOverlays(this))
+    }
+
+    private fun launchTestAlert() {
+        val previewTime = System.currentTimeMillis()
+        if (aggressiveAlertRequested && Settings.canDrawOverlays(this)) {
+            ContextCompat.startForegroundService(
+                this,
+                Intent(this, AlertOverlayService::class.java)
+                    .putExtra(AlertOverlayService.EXTRA_PREVIEW_MODE, true)
+                    .putExtra(AlarmAlertActivity.EXTRA_PREVIEW_TIME_MILLIS, previewTime)
+                    .putExtra(AlarmAlertActivity.EXTRA_PREVIEW_DESCRIPTION, getString(R.string.test_alert_message))
+                    .putExtra(AlarmAlertActivity.EXTRA_PREVIEW_SOUND_URI, selectedSoundUri)
+            )
+            return
+        }
+
+        startActivity(
+            Intent(this, AlarmAlertActivity::class.java)
+                .putExtra(AlarmAlertActivity.EXTRA_PREVIEW_MODE, true)
+                .putExtra(AlarmAlertActivity.EXTRA_PREVIEW_TIME_MILLIS, previewTime)
+                .putExtra(AlarmAlertActivity.EXTRA_PREVIEW_DESCRIPTION, getString(R.string.test_alert_message))
+                .putExtra(AlarmAlertActivity.EXTRA_PREVIEW_SOUND_URI, selectedSoundUri)
+        )
     }
 
     private fun updateSoundSummary() {
@@ -135,5 +196,28 @@ class SettingsActivity : AppCompatActivity() {
         } else {
             getString(R.string.aggressive_alert_status_permission_needed)
         }
+    }
+
+    private fun updateBatteryOptimizationStatus() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
+            binding.batteryOptimizationStatus.text = getString(R.string.battery_optimization_not_applicable)
+            return
+        }
+        val powerManager = getSystemService(PowerManager::class.java)
+        binding.batteryOptimizationStatus.text =
+            if (powerManager?.isIgnoringBatteryOptimizations(packageName) == true) {
+                getString(R.string.battery_optimization_status_ready)
+            } else {
+                getString(R.string.battery_optimization_status_needed)
+            }
+    }
+
+    private fun openBatteryOptimizationSettings() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return
+        AppSettings.setBatteryPromptDismissed(this, false)
+        startActivity(
+            Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
+                .setData(Uri.parse("package:$packageName"))
+        )
     }
 }

@@ -7,6 +7,7 @@ import android.app.PendingIntent
 import android.app.Service
 import android.content.Intent
 import android.graphics.PixelFormat
+import android.net.Uri
 import android.os.Build
 import android.os.IBinder
 import android.provider.Settings
@@ -15,6 +16,7 @@ import android.view.LayoutInflater
 import android.view.WindowManager
 import android.widget.FrameLayout
 import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
 import com.aspartame.remindme.AppSettings
 import com.aspartame.remindme.AlertSoundPlayer
 import com.aspartame.remindme.R
@@ -34,17 +36,18 @@ class AlertOverlayService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         val reminderId = intent?.getLongExtra(EXTRA_REMINDER_ID, -1L) ?: -1L
-        if (reminderId <= 0L || !Settings.canDrawOverlays(this)) {
+        val previewMode = intent?.getBooleanExtra(EXTRA_PREVIEW_MODE, false) ?: false
+        if ((!previewMode && reminderId <= 0L) || !Settings.canDrawOverlays(this)) {
             stopSelf()
             return START_NOT_STICKY
         }
 
         startForeground(FOREGROUND_ID, buildForegroundNotification(reminderId))
-        showOverlay(reminderId)
+        showOverlay(reminderId, previewMode, intent)
         return START_NOT_STICKY
     }
 
-    private fun showOverlay(reminderId: Long) {
+    private fun showOverlay(reminderId: Long, previewMode: Boolean, sourceIntent: Intent?) {
         removeOverlay()
         windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
         val inflated = ActivityAlarmAlertBinding.inflate(LayoutInflater.from(this))
@@ -71,6 +74,32 @@ class AlertOverlayService : Service() {
 
         inflated.root.findViewById<FrameLayout>(android.R.id.content)
         serviceScope.launch {
+            if (previewMode) {
+                val previewTime = sourceIntent?.getLongExtra(
+                    AlarmAlertActivity.EXTRA_PREVIEW_TIME_MILLIS,
+                    System.currentTimeMillis()
+                ) ?: System.currentTimeMillis()
+                inflated.timeText.text = TimeFormatters.formatTime(this@AlertOverlayService, previewTime)
+                inflated.dateText.text = java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM)
+                    .format(java.util.Date(previewTime))
+                inflated.descriptionText.text = sourceIntent?.getStringExtra(AlarmAlertActivity.EXTRA_PREVIEW_DESCRIPTION)
+                    .orEmpty()
+                    .ifBlank { getString(R.string.test_alert_message) }
+                inflated.rescheduleButton.isEnabled = false
+                inflated.rescheduleButton.alpha = 0.5f
+                inflated.rescheduleButton.setOnClickListener { stopSelf() }
+                inflated.okButton.setOnClickListener { stopSelf() }
+                inflated.openAppButton.text = getString(R.string.close_action)
+                inflated.openAppButton.setOnClickListener { stopSelf() }
+
+                windowManager?.addView(inflated.root, params)
+                AlertSoundPlayer.playPreview(
+                    this@AlertOverlayService,
+                    sourceIntent.previewSoundUri()
+                )
+                return@launch
+            }
+
             val reminder = com.aspartame.remindme.data.ReminderDatabase.getInstance(this@AlertOverlayService)
                 .reminderDao()
                 .getById(reminderId)
@@ -174,7 +203,18 @@ class AlertOverlayService : Service() {
 
     companion object {
         const val EXTRA_REMINDER_ID = "extra_reminder_id"
+        const val EXTRA_PREVIEW_MODE = "extra_preview_mode"
         private const val FOREGROUND_ID = 9001
         private const val OVERLAY_CHANNEL_ID = "alert_overlay"
+    }
+}
+
+private fun Intent?.previewSoundUri(): Uri? {
+    if (this == null) return null
+    return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        getParcelableExtra(AlarmAlertActivity.EXTRA_PREVIEW_SOUND_URI, Uri::class.java)
+    } else {
+        @Suppress("DEPRECATION")
+        getParcelableExtra(AlarmAlertActivity.EXTRA_PREVIEW_SOUND_URI)
     }
 }

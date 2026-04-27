@@ -3,8 +3,12 @@ package com.aspartame.remindme.ui
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.PowerManager
 import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -64,6 +68,7 @@ class MainActivity : AppCompatActivity() {
 
         requestNotificationPermissionIfNeeded()
         promptForExactAlarmAccessIfNeeded()
+        promptForBatteryOptimizationExemptionIfNeeded()
         pendingFiredReminderId = intent.getLongExtra(ReminderAlarmReceiver.EXTRA_OPEN_FIRED_REMINDER_ID, -1L).takeIf { it > 0L }
         observeReminders()
     }
@@ -134,7 +139,11 @@ class MainActivity : AppCompatActivity() {
         val dialog = AlertDialog.Builder(this)
             .setView(dialogBinding.root)
             .create()
+        dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
 
+        dialogBinding.closeButton.setOnClickListener {
+            dialog.dismiss()
+        }
         dialogBinding.settingsRow.setOnClickListener {
             dialog.dismiss()
             startActivity(Intent(this, SettingsActivity::class.java))
@@ -179,6 +188,27 @@ class MainActivity : AppCompatActivity() {
                 startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM))
             }
             .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    private fun promptForBatteryOptimizationExemptionIfNeeded() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return
+        if (AppSettings.batteryPromptDismissed(this)) return
+        val powerManager = getSystemService(PowerManager::class.java) ?: return
+        if (powerManager.isIgnoringBatteryOptimizations(packageName)) return
+
+        AlertDialog.Builder(this)
+            .setTitle(com.aspartame.remindme.R.string.battery_optimization_title)
+            .setMessage(com.aspartame.remindme.R.string.battery_optimization_message)
+            .setPositiveButton(com.aspartame.remindme.R.string.open_settings_action) { _, _ ->
+                startActivity(
+                    Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
+                        .setData(Uri.parse("package:$packageName"))
+                )
+            }
+            .setNegativeButton(android.R.string.cancel) { _, _ ->
+                AppSettings.setBatteryPromptDismissed(this, true)
+            }
             .show()
     }
 

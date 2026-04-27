@@ -35,6 +35,7 @@
     <string name="no_interval_set">No interval set</string>
     <string name="no_pending_reminders">No pending reminders</string>
     <string name="pending_reminders_label">Pending reminders:</string>
+    <string name="reminder_when_template">%1$s (%2$s)</string>
     <string name="no_description">No description</string>
     <string name="status_scheduled">Scheduled</string>
     <string name="status_done">Done</string>
@@ -63,6 +64,7 @@
     <string name="alarm_due_title">Reminder due</string>
     <string name="menu_action">Menu</string>
     <string name="menu_title">RemindMe Menu</string>
+    <string name="menu_subtitle">Quick access to app controls and help</string>
     <string name="menu_settings_subtitle">Clock, sound, vibration, and alert behavior</string>
     <string name="menu_help_subtitle">How reminders, alerts, and rescheduling work</string>
     <string name="menu_about_subtitle">About this rebuilt version of the app</string>
@@ -71,6 +73,7 @@
     <string name="about">About</string>
     <string name="settings_time">Time format</string>
     <string name="settings_sound">Alert sound</string>
+    <string name="current_sound_label">Current sound</string>
     <string name="settings_military">24-hour clock</string>
     <string name="preferences_clock_title">Use 24-hour clock</string>
     <string name="preferences_vibration_title">Vibrate</string>
@@ -80,15 +83,25 @@
     <string name="aggressive_alert_short">Overlay</string>
     <string name="aggressive_alert_status_ready">Overlay permission is enabled. This device can show the large alert over other apps.</string>
     <string name="aggressive_alert_status_permission_needed">Overlay permission is still needed for this mode. Turn it on in the Android permission screen.</string>
+    <string name="battery_optimization_title">Battery protection</string>
+    <string name="battery_optimization_message">Some phones delay or suppress reminders when battery optimization is on. Letting RemindMe run without battery restrictions makes alerts much more reliable.</string>
+    <string name="battery_optimization_button">Open battery settings</string>
+    <string name="battery_optimization_status_ready">Battery optimization is already disabled for this app.</string>
+    <string name="battery_optimization_status_needed">Battery optimization is still on. Samsung and OnePlus may delay or suppress reminders until this is disabled.</string>
+    <string name="battery_optimization_not_applicable">This Android version does not use the battery optimization setting for apps.</string>
     <string name="preferences_repeat_title">Repeat interval</string>
     <string name="choose_sound">Choose alert sound</string>
     <string name="choose_custom_audio">Choose audio file</string>
-    <string name="sound_default_summary">Default notification sound</string>
+    <string name="preview_sound">Preview sound</string>
+    <string name="test_alert_now">Test alert now</string>
+    <string name="test_alert_message">This is a test reminder alert.</string>
+    <string name="close_action">Close</string>
+    <string name="sound_default_summary">Default alarm sound</string>
     <string name="overlay_service_text">Reminder alert is active</string>
     <string name="overlay_channel_name">Alert overlay</string>
     <string name="alarm_action_hint">Press OK to stop the alert</string>
     <string name="save_action">Save</string>
     <string name="back_action">Back</string>
-    <string name="help_text">Press New Reminder to add a one-time reminder, or long-press it to add a periodic reminder.&#10;&#10;Tap a pending reminder to edit it, or use Delete to remove it.&#10;&#10;When a reminder fires, you can acknowledge it from the alert screen or open the notification to reschedule it.&#10;&#10;Use Settings from the menu button to control the clock format, vibration, and repeat interval for unacknowledged reminders.</string>
+    <string name="help_text">Press New Reminder to add a one-time reminder, or long-press it to add a periodic reminder.&#10;&#10;Tap a pending reminder to edit it, or use Delete to remove it.&#10;&#10;When a reminder fires, you can acknowledge it from the alert screen or open the notification to reschedule it.&#10;&#10;Use Settings from the menu button to control the clock format, sound, vibration, aggressive alert mode, and repeat interval for unacknowledged reminders. You can also preview the current sound or run a full test alert from there.</string>
     <string name="about_text">RemindMe revival build.\n\nRecreated to preserve the simple feel of the original family app while making it work on modern Android devices.</string>
 </resources>

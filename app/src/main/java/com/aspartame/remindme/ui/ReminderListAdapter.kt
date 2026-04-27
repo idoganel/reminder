@@ -2,13 +2,13 @@ package com.aspartame.remindme.ui
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
-import com.aspartame.remindme.AppSettings
 import com.aspartame.remindme.R
-import com.aspartame.remindme.TimeFormatters
 import com.aspartame.remindme.data.ReminderEntity
 import com.aspartame.remindme.databinding.ItemReminderBinding
 import com.aspartame.remindme.scheduler.RepeatType
+import com.aspartame.remindme.TimeFormatters
 
 class ReminderListAdapter(
     private val onReminderClicked: (ReminderEntity) -> Unit,
@@ -43,12 +43,13 @@ class ReminderListAdapter(
 
         fun bind(reminder: ReminderEntity) {
             val context = binding.root.context
-            val dateTime = TimeFormatters.formatDateTime(context, reminder.triggerAtMillis)
+            val timeText = TimeFormatters.formatTime(context, reminder.triggerAtMillis)
+            val dateText = java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM)
+                .format(java.util.Date(reminder.triggerAtMillis))
+            val repeatType = RepeatType.fromStoredValue(reminder.repeatType)
 
-            binding.reminderDescription.text =
-                reminder.description.ifBlank { context.getString(R.string.no_description) }
-            binding.reminderDateTime.text = dateTime
-            binding.reminderRepeat.text = when (RepeatType.fromStoredValue(reminder.repeatType)) {
+            binding.reminderDateTime.text = context.getString(R.string.reminder_when_template, timeText, dateText)
+            binding.reminderRepeat.text = when (repeatType) {
                 RepeatType.ONE_TIME -> context.getString(R.string.repeat_one_time)
                 RepeatType.DAILY -> context.getString(R.string.repeat_daily)
                 RepeatType.WEEKLY -> context.getString(R.string.repeat_weekly)
@@ -59,13 +60,14 @@ class ReminderListAdapter(
                 )
             }
 
-            binding.reminderStatus.text = if (reminder.awaitingAcknowledgement) {
-                context.getString(R.string.status_waiting_acknowledgement)
-            } else if (reminder.enabled) {
-                context.getString(R.string.status_scheduled)
-            } else {
-                context.getString(R.string.status_done)
-            }
+            binding.reminderDescription.text = reminder.description
+            binding.reminderDescription.isVisible = reminder.description.isNotBlank()
+            binding.reminderStatus.text = context.getString(R.string.status_waiting_acknowledgement)
+            binding.reminderStatus.isVisible = reminder.awaitingAcknowledgement
+            binding.reminderIcon.setImageResource(
+                if (repeatType == RepeatType.ONE_TIME) R.drawable.advertisment_32
+                else R.drawable.advertisment_periodic_32
+            )
 
             binding.root.setOnClickListener { onReminderClicked(reminder) }
             binding.deleteButton.setOnClickListener { onDeleteClicked(reminder) }

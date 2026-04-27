@@ -11,6 +11,7 @@ object AppSettings {
     private const val KEY_REPEAT_MINUTES = "repeat_minutes"
     private const val KEY_SOUND_URI = "sound_uri"
     private const val KEY_AGGRESSIVE_ALERT = "aggressive_alert"
+    private const val KEY_BATTERY_PROMPT_DISMISSED = "battery_prompt_dismissed"
 
     private fun prefs(context: Context) =
         context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -36,7 +37,7 @@ object AppSettings {
     fun notificationSoundUri(context: Context): Uri {
         val stored = prefs(context).getString(KEY_SOUND_URI, null)
         return stored?.let(Uri::parse)
-            ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+            ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
     }
 
     fun setNotificationSoundUri(context: Context, uri: Uri?) {
@@ -48,5 +49,12 @@ object AppSettings {
 
     fun setAggressiveAlertEnabled(context: Context, enabled: Boolean) {
         prefs(context).edit().putBoolean(KEY_AGGRESSIVE_ALERT, enabled).apply()
+    }
+
+    fun batteryPromptDismissed(context: Context): Boolean =
+        prefs(context).getBoolean(KEY_BATTERY_PROMPT_DISMISSED, false)
+
+    fun setBatteryPromptDismissed(context: Context, dismissed: Boolean) {
+        prefs(context).edit().putBoolean(KEY_BATTERY_PROMPT_DISMISSED, dismissed).apply()
     }
 }
